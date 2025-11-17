@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Icon 5 Star Hottel — Luxury</title>
+  <meta name="description" content="Icon 5 Star Hottel — polished luxury demo with login/signup and booking flows" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#07142b;--deep:#0b2b4a;--gold:#d1a24a;--teal:#0aa3a3;--muted:#6b7280;--bg:#fbfbfd;--card:#ffffff;--radius:14px}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#fcfdff 0%,#f2f7fb 100%);color:var(--navy);min-height:300vh}
+    header{background:linear-gradient(90deg,rgba(11,43,74,0.95),rgba(11,60,90,0.95));backdrop-filter:blur(6px);color:#fff}
+    .brand .logo{width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--deep);font-weight:800;font-family:'Playfair Display'}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.9));border-radius:16px;padding:28px;box-shadow:0 14px 40px rgba(11,43,74,0.06)}
+    .visual{border-radius:12px;overflow:hidden}
+    .visual img{width:100%;height:260px;object-fit:cover}
+    .card-custom{border-radius:12px;box-shadow:0 12px 30px rgba(11,43,74,0.04)}
+    .slots .btn{border-radius:999px}
+    .slot-selected{background:var(--deep);color:#fff}
+    .sidebar{position:sticky;top:90px}
+    footer{background:linear-gradient(90deg,#07142b,#0b2b4a);color:#dbeef7;padding:28px 0}
+    footer a{color:#f6e8c6}
+    .accent-grad{background:linear-gradient(90deg,var(--gold),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .room-type{font-weight:700}
+    @media (max-width:992px){.sidebar{position:relative;top:auto}}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="py-3">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center brand gap-3">
+        <div class="logo">I5</div>
+        <div>
+          <div style="font-weight:700;color:#fff">Icon 5 Star Hottel</div>
+          <div style="font-size:12px;color:rgba(234,246,255,0.85)">Luxury • Warmth • Trust</div>
+        </div>
+      </div>
+
+      <nav class="d-none d-lg-flex align-items-center gap-3">
+        <a class="text-white text-decoration-none fw-semibold" href="#home" data-link>Home</a>
+        <a class="text-white text-decoration-none fw-semibold" href="#room-booking" data-link>Room Booking</a>
+        <a class="text-white text-decoration-none fw-semibold" href="#table-booking" data-link>Table Booking</a>
+        <a class="text-white text-decoration-none fw-semibold" href="#waiter-booking" data-link>Waiter Service</a>
+        <a class="text-white text-decoration-none fw-semibold" href="#my-bookings" data-link>My Bookings</a>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2">
+        <div id="welcome" class="text-white fw-semibold me-2"></div>
+        <button class="btn btn-outline-light btn-sm" id="openLoginBtn" data-bs-toggle="modal" data-bs-target="#authModal">Login</button>
+        <button class="btn btn-warning btn-sm text-dark" id="openSignupBtn" data-bs-toggle="modal" data-bs-target="#authModal">Sign up</button>
+        <button class="btn btn-light btn-sm d-none" id="btnLogout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth Modal (Bootstrap) -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="authModalLabel">Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-tabs" id="authTab" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="signin-tab" data-bs-toggle="tab" data-bs-target="#signin" type="button" role="tab">Sign in</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="signup-tab" data-bs-toggle="tab" data-bs-target="#signupTab" type="button" role="tab">Sign up</button></li>
+          </ul>
+          <div class="tab-content pt-3">
+            <div class="tab-pane fade show active" id="signin" role="tabpanel">
+              <form id="signinForm">
+                <div class="mb-2"><label class="form-label">Email</label><input class="form-control" id="signinEmail" type="email" required></div>
+                <div class="mb-2"><label class="form-label">Password</label><input class="form-control" id="signinPass" type="password" required></div>
+                <div id="signinMsg" class="text-danger small"></div>
+                <div class="d-flex justify-content-end"><button class="btn btn-primary mt-2">Sign in</button></div>
+              </form>
+            </div>
+            <div class="tab-pane fade" id="signupTab" role="tabpanel">
+              <form id="signupForm">
+                <div class="mb-2"><label class="form-label">Full name</label><input class="form-control" id="signupName" required></div>
+                <div class="mb-2"><label class="form-label">Email</label><input class="form-control" id="signupEmail" type="email" required></div>
+                <div class="mb-2"><label class="form-label">Password</label><input class="form-control" id="signupPass" type="password" required></div>
+                <div class="mb-2"><label class="form-label">Confirm password</label><input class="form-control" id="signupPass2" type="password" required></div>
+                <div id="signupMsg" class="text-danger small"></div>
+                <div class="d-flex justify-content-end"><button class="btn btn-warning text-dark mt-2">Create</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="container my-4">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="hero-card card-custom mb-4">
+          <div class="d-flex align-items-start gap-4">
+            <div style="flex:1">
+              <h1 class="mb-2" style="font-family:'Playfair Display',serif">Icon 5 Star — A Place to Remember</h1>
+              <p class="text-muted">Elegant interiors, attentive staff and a dining experience that feels like home. Book rooms, tables or request waiter service easily.</p>
+              <div class="d-flex gap-2 mt-3">
+                <a class="btn btn-primary" href="#room-booking" data-link>Book a Room</a>
+                <a class="btn btn-outline-secondary" href="#table-booking" data-link>Book a Table</a>
+                <a class="btn btn-outline-secondary" href="#waiter-booking" data-link>Request Waiter</a>
+              </div>
+              <div class="mt-3 text-muted small">Featured: Complimentary chef's tasting menu on weekends — reserve early.</div>
+            </div>
+            <div class="visual d-none d-md-block" style="width:320px">
+              <img src="https://images.unsplash.com/photo-1501117716987-c8e2f1a0c6f0?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=def" alt="luxury dining">
+            </div>
+          </div>
+        </div>
+
+        <!-- ROOM BOOKING -->
+        <div id="room-booking" class="card card-custom p-3 mb-4">
+          <h5 class="mb-2">Room Booking</h5>
+          <p class="text-muted small">Choose room quality, check-in / check-out times and number of rooms. Login required to confirm.</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Check-in Date</label>
+              <input id="rm_checkin_date" class="form-control" type="date">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Check-in Time</label>
+              <div id="rm_slots" class="slots d-flex flex-wrap"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Check-out Date</label>
+              <input id="rm_checkout_date" class="form-control" type="date">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Check-out Time</label>
+              <select id="rm_checkout_time" class="form-select"><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Room Type</label>
+              <select id="rm_type" class="form-select">
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Suite">Suite</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Rooms</label>
+              <input id="rm_qty" class="form-control" type="number" min="1" value="1">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <button class="btn btn-success w-100" onclick="bookRoom()">Book Room</button>
+            </div>
+            <div class="col-12"><div id="rmMsg" class="small text-success mt-2"></div></div>
+          </div>
+
+          <hr class="my-3">
+          <h6>Today - Room Arrivals</h6>
+          <table class="table table-borderless small"><thead><tr><th>Name</th><th>Type</th><th>Time</th></tr></thead><tbody id="rm_today"></tbody></table>
+        </div>
+
+        <!-- TABLE & WAITER already here -->
+        <div id="table-booking" class="row g-3">
+          <div class="col-md-6">
+            <div class="card card-custom p-3">
+              <h6>Table Booking</h6>
+              <label class="form-label">Date</label>
+              <input id="tb_date" class="form-control" type="date">
+              <div class="slots d-flex flex-wrap gap-2 mt-2" id="tb_slots"></div>
+              <label class="form-label mt-2">Guests</label>
+              <input id="tb_guests" class="form-control" type="number" min="1" value="2">
+              <div class="mt-2 d-flex justify-content-end"><button class="btn btn-success" onclick="bookTable()">Confirm Booking</button></div>
+              <div id="tbMsg" class="small text-success mt-2"></div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card card-custom p-3">
+              <h6>Waiter Service</h6>
+              <label class="form-label">Date</label>
+              <input id="wt_date" class="form-control" type="date">
+              <div class="slots d-flex flex-wrap gap-2 mt-2" id="wt_slots"></div>
+              <label class="form-label mt-2">Guests</label>
+              <input id="wt_guests" class="form-control" type="number" min="1" value="1">
+              <div class="mt-2 d-flex justify-content-end"><button class="btn btn-primary" onclick="bookWaiter()">Request Waiter</button></div>
+              <div id="wtMsg" class="small text-success mt-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bookings table -->
+        <div class="card card-custom mt-4 p-3">
+          <h6>My Bookings</h6>
+          <div class="table-responsive">
+            <table class="table table-borderless" id="bookingsTable"><thead><tr><th>Type</th><th>Date</th><th>Slot</th><th>Qty</th><th>Action</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="card card-custom p-3 sidebar">
+          <h6 class="mb-1">Contact & Info</h6>
+          <p class="text-muted small">Near Main Road, Your City<br>Phone: +91 90000 00000<br>Email: info@icon5.example</p>
+          <hr>
+          <h6 class="mb-1">Specials</h6>
+          <ul class="list-unstyled small text-muted">
+            <li>Chef's tasting menu — Weekend</li>
+            <li>Complimentary breakfast for suite bookings</li>
+            <li>Private dining on request</li>
+          </ul>
+          <hr>
+          <h6 class="mb-1">Upcoming Rooms Today</h6>
+          <table class="table table-borderless small"><tbody id="rm_sidebar"></tbody></table>
+          <hr>
+          <h6 class="mb-1">Quick Save</h6>
+          <form id="quickBook" onsubmit="return submitQuick(event)">
+            <input id="qname" class="form-control mb-2" placeholder="Name" required>
+            <select id="qtype" class="form-select mb-2"><option value="table">Table</option><option value="waiter">Waiter</option><option value="room">Room</option></select>
+            <div class="d-flex gap-2 mb-2"><input id="qdate" class="form-control" type="date" required><input id="qqty" class="form-control" type="number" min="1" value="1"></div>
+            <button class="btn btn-warning text-dark w-100" type="submit">Quick Save</button>
+            <div id="quickMsg" class="small text-success mt-2"></div>
+          </form>
+        </div>
+
+        <div class="card card-custom p-3 mt-3">
+          <h6>Gallery</h6>
+          <div class="d-flex gap-2">
+            <img src="https://images.unsplash.com/photo-1542317854-4f7c9a7f9b7b?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=jkl" class="img-fluid rounded" style="width:48%">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc" class="img-fluid rounded" style="width:48%">
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5 class="text-white">Icon 5 Star Hottel</h5>
+          <p class="small text-muted">Luxury • Warmth • Trust</p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-white">Quick links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#room-booking" data-link>Book Room</a></li>
+            <li><a href="#table-booking" data-link>Book Table</a></li>
+            <li><a href="#my-bookings" data-link>My Bookings</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <div class="small">Follow us</div>
+          <div class="d-flex gap-2 social justify-content-md-end mt-2">
+            <a href="#" aria-label="facebook">FB</a>
+            <a href="#" aria-label="instagram">IG</a>
+            <a href="#" aria-label="twitter">TW</a>
+          </div>
+        </div>
+      </div>
+      <div class="text-muted small mt-3">© <span id="year"></span> Icon 5 Star Hottel — Built for practice</div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS + dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // --- small helpers & state ---
+    function getUsers(){return JSON.parse(localStorage.getItem('i5_users')||'[]')}
+    function saveUsers(u){localStorage.setItem('i5_users',JSON.stringify(u))}
+    function getSession(){return JSON.parse(localStorage.getItem('i5_session')||'null')}
+    function setSession(u){localStorage.setItem('i5_session',JSON.stringify(u))}
+    function clearSession(){localStorage.removeItem('i5_session')}
+
+    const SLOTS=['08:00 - 09:00','09:30 - 10:30','12:00 - 13:00','14:00 - 15:00','17:00 - 18:00','19:00 - 20:00'];
+    function renderSlots(containerId,assignTo){const c=document.getElementById(containerId);if(!c) return;c.innerHTML='';SLOTS.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='btn btn-sm btn-outline-primary me-2 mb-2';b.textContent=s;b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.classList.remove('btn-primary'));b.classList.add('btn-primary');window[assignTo]=s;};c.appendChild(b);});}
+
+    document.addEventListener('DOMContentLoaded',()=>{renderSlots('tb_slots','tb_selected');renderSlots('wt_slots','wt_selected');renderSlots('rm_slots','rm_checkin_time');loadState();});
+
+    // --- auth handlers (modal forms) ---
+    document.getElementById('signinForm').addEventListener('submit',function(e){e.preventDefault();const email=document.getElementById('signinEmail').value.trim().toLowerCase();const pass=document.getElementById('signinPass').value;const msg=document.getElementById('signinMsg');msg.textContent='';const user=getUsers().find(u=>u.email===email && u.password===pass);if(!user){msg.textContent='Invalid email or password';return;}setSession({email:user.email,name:user.name});updateUI();var authModal=new bootstrap.Modal(document.getElementById('authModal'));authModal.hide();});
+
+    document.getElementById('signupForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('signupName').value.trim();const email=document.getElementById('signupEmail').value.trim().toLowerCase();const pass=document.getElementById('signupPass').value;const pass2=document.getElementById('signupPass2').value;const msg=document.getElementById('signupMsg');msg.textContent='';if(pass.length<6){msg.textContent='Password must be at least 6 characters';return;}if(pass!==pass2){msg.textContent='Passwords do not match';return;}const users=getUsers();if(users.find(u=>u.email===email)){msg.textContent='Email already registered';return;}users.push({name,email,password:pass,created:new Date().toISOString()});saveUsers(users);setSession({email,name});updateUI();var authModal=new bootstrap.Modal(document.getElementById('authModal'));authModal.hide();});
+
+    // Buttons that open modal should set correct tab
+    document.getElementById('openLoginBtn').addEventListener('click',()=>{const tabEl=new bootstrap.Tab(document.querySelector('#signin-tab'));tabEl.show();document.getElementById('signinMsg').textContent='';document.getElementById('signupMsg').textContent='';});
+    document.getElementById('openSignupBtn').addEventListener('click',()=>{const tabEl=new bootstrap.Tab(document.querySelector('#signup-tab'));tabEl.show();document.getElementById('signinMsg').textContent='';document.getElementById('signupMsg').textContent='';});
+
+    // Logout
+    document.getElementById('btnLogout').addEventListener('click',()=>{clearSession();updateUI();});
+
+    function updateUI(){const s=getSession();const w=document.getElementById('welcome');const logoutBtn=document.getElementById('btnLogout');if(s){w.textContent='Hi, '+(s.name.split(' ')[0]||s.email);document.getElementById('openLoginBtn').classList.add('d-none');document.getElementById('openSignupBtn').classList.add('d-none');logoutBtn.classList.remove('d-none');}else{w.textContent='';document.getElementById('openLoginBtn').classList.remove('d-none');document.getElementById('openSignupBtn').classList.remove('d-none');logoutBtn.classList.add('d-none');}renderMyBookings();}
+
+    // --- booking actions ---
+    function bookTable(){const user=getSession();if(!user){var authModal=new bootstrap.Modal(document.getElementById('authModal'));authModal.show();return;}const date=document.getElementById('tb_date').value;const guests=document.getElementById('tb_guests').value;const slot=window.tb_selected||'';const msg=document.getElementById('tbMsg');msg.textContent='';if(!date||!slot){msg.textContent='Choose date and slot';return;}const bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');bookings.push({type:'table',name:user.name,email:user.email,date,slot,qty:guests,created:new Date().toISOString()});localStorage.setItem('i5_bookings',JSON.stringify(bookings));msg.textContent='Table booked for '+date+' at '+slot;renderTodayTable();renderMyBookings();}
+
+    function bookWaiter(){const user=getSession();if(!user){var authModal=new bootstrap.Modal(document.getElementById('authModal'));authModal.show();return;}const date=document.getElementById('wt_date').value;const guests=document.getElementById('wt_guests').value;const slot=window.wt_selected||'';const msg=document.getElementById('wtMsg');msg.textContent='';if(!date||!slot){msg.textContent='Choose date and slot';return;}const bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');bookings.push({type:'waiter',name:user.name,email:user.email,date,slot,qty:guests,created:new Date().toISOString()});localStorage.setItem('i5_bookings',JSON.stringify(bookings));msg.textContent='Waiter requested for '+date+' at '+slot;renderUpcomingWaiters();renderMyBookings();}
+
+    function bookRoom(){const user=getSession();if(!user){var authModal=new bootstrap.Modal(document.getElementById('authModal'));authModal.show();return;}const checkin_date=document.getElementById('rm_checkin_date').value;const checkin_time=window.rm_checkin_time||'';const checkout_date=document.getElementById('rm_checkout_date').value;const checkout_time=document.getElementById('rm_checkout_time').value;const type=document.getElementById('rm_type').value;const qty=document.getElementById('rm_qty').value;const msg=document.getElementById('rmMsg');msg.textContent='';if(!checkin_date||!checkin_time||!checkout_date){msg.textContent='Please choose check-in date, time and check-out date';return;}const bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');bookings.push({type:'room',name:user.name,email:user.email,checkin_date,checkin_time,checkout_date,checkout_time,room_type:type,qty,created:new Date().toISOString()});localStorage.setItem('i5_bookings',JSON.stringify(bookings));msg.textContent='Room booked: '+type+' on '+checkin_date+' at '+checkin_time;renderTodayRooms();renderMyBookings();renderSidebarRooms();}
+
+    function submitQuick(e){e.preventDefault();const name=document.getElementById('qname').value.trim();const type=document.getElementById('qtype').value;const date=document.getElementById('qdate').value;const qty=document.getElementById('qqty').value;const msg=document.getElementById('quickMsg');msg.textContent='';if(!date){msg.textContent='Choose a date';return false;}const saved=JSON.parse(localStorage.getItem('i5_bookings')||'[]');saved.push({type,name,date,qty,slot:'Quick',created:new Date().toISOString()});localStorage.setItem('i5_bookings',JSON.stringify(saved));msg.textContent='Saved (demo)';e.target.reset();return false;}
+
+    // --- rendering helpers ---
+    function renderTodayTable(){const tbody=document.querySelector('#tb_today');if(!tbody) return;tbody.innerHTML='';const today=new Date().toISOString().slice(0,10);const bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');bookings.filter(b=>b.type==='table' && b.date===today).forEach(b=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${b.name}</td><td>${b.slot}</td>`;tbody.appendChild(tr);});}
+    function renderUpcomingWaiters(){const tbody=document.querySelector('#wt_upcoming');if(!tbody) return;tbody.innerHTML='';const bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');bookings.filter(b=>b.type==='waiter').slice(-6).forEach(b=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${b.name}</td><td>${b.slot} ${b.date}</td>`;tbody.appendChild(tr);});}
+
+    function renderTodayRooms(){const tbody=document.getElementById('rm_today');if(!tbody) return;tbody.innerHTML='';const today=new Date().toISOString().slice(0,10);const bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');bookings.filter(b=>b.type==='room' && b.checkin_date===today).forEach(b=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${b.name}</td><td>${b.room_type}</td><td>${b.checkin_time}</td>`;tbody.appendChild(tr);});}
+    function renderSidebarRooms(){const tbody=document.getElementById('rm_sidebar');if(!tbody) return;tbody.innerHTML='';const bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');bookings.filter(b=>b.type==='room').slice(-6).forEach(b=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${b.name}</td><td class="text-muted">${b.room_type} • ${b.checkin_date}</td>`;tbody.appendChild(tr);});}
+
+    function renderMyBookings(){const t=document.querySelector('#bookingsTable tbody');if(!t) return; t.innerHTML='';const user=getSession();if(!user){t.innerHTML='<tr><td colspan="5">Please login to see your bookings</td></tr>';return;}const bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');const mine=bookings.filter(b=>b.email===user.email);if(mine.length===0){t.innerHTML='<tr><td colspan="5">No bookings yet</td></tr>';return;}mine.forEach((b,idx)=>{let slot='';let date='';let qty=b.qty||''; if(b.type==='room'){date=b.checkin_date;slot=b.checkin_time+' → '+b.checkout_time;qty=b.room_type+' x'+b.qty;} else if(b.type==='table'){date=b.date;slot=b.slot;qty=b.qty} else {date=b.date;slot=b.slot;} const tr=document.createElement('tr');tr.innerHTML=`<td>${b.type}</td><td>${date}</td><td>${slot}</td><td>${qty}</td><td><button class="btn btn-sm btn-outline-danger" onclick="cancelBooking(${idx})">Cancel</button></td>`;t.appendChild(tr);});}
+
+    function cancelBooking(index){const user=getSession();if(!user){return;}let bookings=JSON.parse(localStorage.getItem('i5_bookings')||'[]');let count=-1;for(let i=0;i<bookings.length;i++){if(bookings[i].email===user.email){count++;if(count===index){bookings.splice(i,1);break;}}}localStorage.setItem('i5_bookings',JSON.stringify(bookings));renderMyBookings();renderTodayRooms();renderSidebarRooms();}
+
+    function loadState(){document.getElementById('year').textContent=new Date().getFullYear();updateUI();renderTodayTable();renderUpcomingWaiters();renderTodayRooms();renderSidebarRooms();renderMyBookings();}
+
+    // navigation links
+    document.querySelectorAll('[data-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.getAttribute('href');window.scrollTo({top:0,behavior:'smooth'});}));
+  </script>
+</body>
+</html>
